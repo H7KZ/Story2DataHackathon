@@ -33,9 +33,9 @@ private network `narrata-internal-network-production`). Images: `ghcr.io/h7kz/na
    | Scope                     | Secrets                                                                                                                                                                                                                                                              | Variables                   |
    | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
    | Environment `production`  | `POSTGRES_PASSWORD`, `CREDENTIALS_SECRET`                                                                                                                                                                                                                            | `PROJECT=prod`, `DOMAIN`    |
-   | Repository                | `SSH_HOST`, `SSH_PORT`, `SSH_PRIVATE_KEY`, `SSH_HOST_FINGERPRINT`, `BACKUP_B2_KEY_ID`, `BACKUP_B2_KEY`, `BACKUP_AGE_RECIPIENT`, `BACKUP_B2_READER_KEY_ID`, `BACKUP_B2_READER_KEY`, `BACKUP_AGE_IDENTITY`, `HC_PING_KEY`, `ALERT_DISCORD_WEBHOOK_URL`, `RUNNER_TOKEN` | `SSH_USER`, `BACKUP_BUCKET` |
+   | Repository                | `SSH_HOST`, `SSH_PORT`, `SSH_PRIVATE_KEY`, `SSH_HOST_FINGERPRINT`, `BACKUP_B2_KEY_ID`, `BACKUP_B2_KEY`, `BACKUP_AGE_RECIPIENT`, `BACKUP_B2_READER_KEY_ID`, `BACKUP_B2_READER_KEY`, `BACKUP_AGE_IDENTITY`, `HC_PING_KEY`, `ALERT_DISCORD_WEBHOOK_URL`                 | `SSH_USER`, `BACKUP_BUCKET` |
 
-   Optional: Environment variable `WORKER_CONCURRENCY` (1-8, default 2). `RUNNER_TOKEN`, `HC_PING_KEY`
+   Optional: Environment variable `WORKER_CONCURRENCY` (1-8, default 2). `HC_PING_KEY`
    and `ALERT_DISCORD_WEBHOOK_URL` may stay unset. Add required reviewers to the `production` Environment.
 
 4. **Toolkit on the VPS** (once per server; skip if another repository already installed the loader, but

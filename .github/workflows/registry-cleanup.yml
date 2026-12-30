@@ -54,33 +54,9 @@ permissions:
   contents: read
 
 jobs:
-  runner:
-    name: Pick runner
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    outputs:
-      labels: ${{ steps.pick.outputs.labels }}
-    steps:
-      - id: pick
-        env:
-          GH_TOKEN: ${{ secrets.RUNNER_TOKEN }}
-          IS_FORK: ${{ github.event.pull_request.head.repo.fork == true }}
-        run: |
-          # self-hosted if an idle runner is online (and not a fork PR), else GitHub-hosted
-          labels='["ubuntu-latest"]'
-          if [ -n "$GH_TOKEN" ] && [ "$IS_FORK" != "true" ]; then
-            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runners?per_page=100"               --jq '[.runners[] | select(.status == "online" and .busy == false and ([.labels[].name] | index("self-hosted")))] | length' 2>/dev/null || echo 0)
-            if [ "${n:-0}" -gt 0 ]; then
-              labels='["self-hosted","Linux","X64","hetzner"]'
-            fi
-          fi
-          echo "labels=$labels" >> "$GITHUB_OUTPUT"
-          echo "Runner: $labels"
-
   validate:
     name: Validate inputs
-    needs: runner
-    runs-on: ${{ fromJSON(needs.runner.outputs.labels) }}
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions: {}
     outputs:
@@ -109,8 +85,8 @@ jobs:
           PY
   deployed:
     name: Read retained release digests
-    needs: [runner, validate]
-    runs-on: ${{ fromJSON(needs.runner.outputs.labels) }}
+    needs: [validate]
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -156,9 +132,9 @@ jobs:
           echo "digests=$digests" >>"$GITHUB_OUTPUT"
           echo "Protected from the VPS: ${digests:-none}" >>"$GITHUB_STEP_SUMMARY"
   cleanup:
-    needs: [runner, validate, deployed]
+    needs: [validate, deployed]
     name: Cleanup ${{ matrix.package }}
-    runs-on: ${{ fromJSON(needs.runner.outputs.labels) }}
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -170,8 +146,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Put gh on PATH (the self-hosted runner has none)
-        run: bash deployment/ensure-gh.sh
       - name: Prune old versions
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -108,7 +108,7 @@ This will:
        backups   variable BACKUP_BUCKET; secrets BACKUP_B2_KEY_ID, BACKUP_B2_KEY, BACKUP_AGE_RECIPIENT
                  (required by Host Sync); BACKUP_B2_READER_KEY_ID, BACKUP_B2_READER_KEY,
                  BACKUP_AGE_IDENTITY (file), HC_PING_KEY (Backup Verify)
-       optional  ALERT_DISCORD_WEBHOOK_URL, RUNNER_TOKEN
+       optional  ALERT_DISCORD_WEBHOOK_URL
 
 Nothing is deployed and no server is touched.
 EOF
@@ -170,9 +170,8 @@ ask_secret_file BACKUP_AGE_IDENTITY "age identity file (private key) for the res
 ask_secret HC_PING_KEY "healthchecks.io ping key (backup and drill check-ins)" optional
 
 bold ""
-bold "Alerts and runners"
+bold "Alerts"
 ask_secret ALERT_DISCORD_WEBHOOK_URL "Discord webhook for failed deploy, rollback and Host Sync runs" optional
-ask_secret RUNNER_TOKEN "token that may list self-hosted runners (empty = always GitHub-hosted runners)" optional
 
 bold ""
 bold "Done."
