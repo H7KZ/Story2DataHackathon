@@ -107,13 +107,6 @@ compose project `narrata-hackathon`: no API, database or LLM key, only the recor
 proxied `A`/`AAAA` record `hackathon27112026` in the `jankominek.com` zone, pointing at the VPS like
 `narrata`. Cloudflare does not cache the HTML (`cf-cache-status: DYNAMIC`), so a redeploy shows at once.
 
-## Known gap
-
-The api keys clients by the right-most `X-Forwarded-For` hop (`TRUST_PROXY=1`). Behind Cloudflare →
-Traefik that hop is the Cloudflare edge, not the visitor (Infrastructure's n8n uses 2 proxy hops for
-this reason), so per-client rate limits and the per-client job limit group visitors per Cloudflare edge
-until the api honours `CF-Connecting-IP` or a hop count.
-
 ## Local
 
 `make dev` (Postgres in Docker, apps on the host) or `make up-app` / `docker compose -f docker-compose.local.yml
